@@ -38,7 +38,7 @@
 ## Definition of done (plan §1.1) — F1 applicability
 - Acceptance scenarios: none assigned to F1 (toolchain slice); baseline tests in place. ✅
 - Isolation suite: no scoped endpoints yet; generator arrives in F5. n/a
-- lint / typecheck / test / build: green locally; CI result recorded on the PR. ✅
+- lint / typecheck / test / build: green locally and in GitHub Actions on PR #1 (run 50910838918, 39 s). ✅
 - Migrations, OpenAPI, permissions, audit: start in F2–F5. n/a
 - ar/en screens: placeholder page checked in both directions; full a11y checks start with real screens (F4). partial
 - Demo seed: starts with F3/F5. n/a

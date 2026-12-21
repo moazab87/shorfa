@@ -5,7 +5,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done (definition of done met,
 ## Phase 1 — Foundation
 | Slice | Status | Report |
 |---|---|---|
-| F1 Repo & toolchain | 🟨 | [slice-F1.md](slice-F1.md) |
+| F1 Repo & toolchain | ✅ | [slice-F1.md](slice-F1.md) |
 | F2 API platform | ⬜ | |
 | F3 Database baseline & RLS spike | ⬜ | |
 | F4 Identity | ⬜ | |

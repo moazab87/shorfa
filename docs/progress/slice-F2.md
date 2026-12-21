@@ -40,7 +40,7 @@ The first generated OpenAPI document contained `$ref: "#/definitions/Liveness"` 
 ## Definition of done (plan §1.1) — F2 applicability
 - Acceptance scenarios: F2 provides the mechanisms for M01-F03.AC3 (rate limits), M01-F04.AC3 (no secrets in logs, tested), M02-F08.AC1 (unknown fields rejected, tested); full scenarios close in F4/M2. ✅ for the platform parts
 - Isolation suite: no workspace endpoints yet (F5). n/a
-- lint / typecheck / test / build: green locally; CI on the PR. ✅
+- lint / typecheck / test / build: green locally and in GitHub Actions on PR #2 (run 50914384418, 47 s, incl. Testcontainers and contract check). ✅
 - Migrations: none (F3). n/a
 - OpenAPI regenerated and client rebuilt: ✅
 - Permissions / audit: F5. n/a

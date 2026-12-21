@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+/* Logical properties only, so layouts mirror correctly in RTL and LTR. */
+.page {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding-block: 4rem;
+  padding-inline: 1.5rem;
+}

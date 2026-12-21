@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+dist
+.next
+coverage
+.turbo
+next-env.d.ts
+
+# Approved documents are kept verbatim
+docs
+CLAUDE.md

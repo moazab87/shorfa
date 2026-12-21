@@ -3,7 +3,11 @@ packages:
   - packages/*
 allowBuilds:
   '@parcel/watcher': true
+  '@scarf/scarf': false
   '@swc/core': true
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
 minimumReleaseAgeExclude:
   - '@nestjs/common@12.7.4'
   - '@nestjs/core@12.7.4'
@@ -21,3 +25,4 @@ minimumReleaseAgeExclude:
   - '@typescript-eslint/visitor-keys@8.77.0'
   - globals@17.15.1
   - typescript-eslint@8.77.0
+  - '@aws-sdk/client-s3@3.1195.0'

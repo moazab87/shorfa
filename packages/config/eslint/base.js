@@ -20,7 +20,10 @@ export function baseConfig({ tsconfigRootDir }) {
           'error',
           { fixStyle: 'inline-type-imports' },
         ],
-        '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+        '@typescript-eslint/no-unused-vars': [
+          'error',
+          { argsIgnorePattern: '^_', ignoreRestSiblings: true },
+        ],
         eqeqeq: ['error', 'always'],
       },
     },

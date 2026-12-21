@@ -8,12 +8,12 @@ Shorfa means "balcony" in Arabic. It covers the whole life of a rental in one pr
 
 ## What it does (Release 1)
 
-| Surface | For | Highlights |
-|---|---|---|
-| **Marketplace** | Visitors, buyers, renters | Arabic-aware search, filters, map view, listing pages built for SEO, favorites, compare, inquiries |
+| Surface                  | For                                   | Highlights                                                                                                                                                                            |
+| ------------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Marketplace**          | Visitors, buyers, renters             | Arabic-aware search, filters, map view, listing pages built for SEO, favorites, compare, inquiries                                                                                    |
 | **Management workspace** | Owners, brokers, management companies | Properties and units, tenants, leases with automatic rent schedules, payments and allocations, expenses, statements, occupancy and cash-flow reports, maintenance tickets, team roles |
-| **Tenant portal** | Tenants | Their own leases, charges, receipts and repair requests |
-| **Platform admin** | Internal staff | Listing moderation, catalogue, support, audit log, 2FA |
+| **Tenant portal**        | Tenants                               | Their own leases, charges, receipts and repair requests                                                                                                                               |
+| **Platform admin**       | Internal staff                        | Listing moderation, catalogue, support, audit log, 2FA                                                                                                                                |
 
 Arabic (RTL, default) and English (LTR) throughout. Amounts are in EGP and business dates follow the `Africa/Cairo` time zone.
 
@@ -27,20 +27,40 @@ Arabic (RTL, default) and English (LTR) throughout. Amounts are in EGP and busin
 
 ## Tech stack
 
-NestJS (TypeScript) API and worker · Next.js (App Router) · PostgreSQL with PostGIS, pg_trgm and btree_gist · Prisma · Redis and BullMQ · S3-compatible storage · Docker Compose on a VPS · GitHub Actions · Playwright, Testcontainers.
+NestJS 12 (TypeScript, ESM) API and worker · Next.js 16 (App Router) · PostgreSQL 18 with PostGIS, pg_trgm and btree_gist · Prisma · Redis and BullMQ · S3-compatible storage · Docker Compose on a VPS · GitHub Actions · Vitest, Playwright, Testcontainers.
 
-Exact versions are pinned at the start of Phase 1 after checking each project's current documentation.
+Exact pinned versions and the reasons behind them: [ADR-0001 addendum](docs/adr/0001-monorepo-with-pnpm-workspaces-and-turborepo.md).
+
+## Local development
+
+Requirements: Node.js 26.15.1 (see `.nvmrc`), pnpm 12 (via Corepack or a standalone install) and Docker.
+
+```bash
+pnpm install
+cp .env.example .env          # then change the passwords; .env is never committed
+docker compose up -d          # PostgreSQL+PostGIS, Redis, S3 (SeaweedFS), Mailpit
+                              # add --profile scan to also start ClamAV
+pnpm dev                      # web on http://localhost:3000, API on http://localhost:3001
+pnpm verify                   # lint, typecheck, test and build, the same checks CI runs
+```
+
+| Path              | What                                                      |
+| ----------------- | --------------------------------------------------------- |
+| `apps/api`        | NestJS API (`main.http.ts`) and worker (`main.worker.ts`) |
+| `apps/web`        | Next.js app (Arabic RTL default, English LTR)             |
+| `packages/config` | Shared TypeScript and ESLint configuration                |
+| `docs/`           | Product and architecture documents                        |
 
 ## Design documents
 
-| Document | Contents |
-|---|---|
-| [PRD v1](docs/prd/prd-v1.md) | Scope, state machines, requirements with Given/When/Then acceptance scenarios per feature ID |
-| [Architecture v1](docs/architecture/architecture-v1.md) | Modules, isolation model, permission matrix, ERD with constraints and indexes, API inventory, screens, NFRs |
-| [Implementation plan v1](docs/plan/implementation-plan-v1.md) | Vertical slices, phase gates, test plan, demo data plan |
-| [ADRs](docs/adr/README.md) | 12 architecture decision records |
-| [Decision register](docs/decisions/decision-register.md) | Every business rule decision, with options, trade-offs and dates |
-| [Phase 0 analysis](docs/phase-0/phase-0-analysis.md) | Requirements traceability, contradictions, gaps, risks |
+| Document                                                      | Contents                                                                                                    |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [PRD v1](docs/prd/prd-v1.md)                                  | Scope, state machines, requirements with Given/When/Then acceptance scenarios per feature ID                |
+| [Architecture v1](docs/architecture/architecture-v1.md)       | Modules, isolation model, permission matrix, ERD with constraints and indexes, API inventory, screens, NFRs |
+| [Implementation plan v1](docs/plan/implementation-plan-v1.md) | Vertical slices, phase gates, test plan, demo data plan                                                     |
+| [ADRs](docs/adr/README.md)                                    | 12 architecture decision records                                                                            |
+| [Decision register](docs/decisions/decision-register.md)      | Every business rule decision, with options, trade-offs and dates                                            |
+| [Phase 0 analysis](docs/phase-0/phase-0-analysis.md)          | Requirements traceability, contradictions, gaps, risks                                                      |
 
 ## Roadmap
 

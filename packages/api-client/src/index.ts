@@ -3,3 +3,5 @@
  * Regenerated on every build; the API's OpenAPI document is the single source of truth.
  */
 export * from './generated/index';
+export { createClient, createConfig } from './generated/client/index';
+export type { Client, Config } from './generated/client/index';

@@ -19,6 +19,8 @@ export class AppException extends HttpException {
     readonly code: ErrorCode,
     status: number,
     readonly details: ErrorDetail[] = [],
+    /** Response headers to send with the error, e.g. `Retry-After`. */
+    readonly headers: Record<string, string> = {},
   ) {
     super(code, status);
   }

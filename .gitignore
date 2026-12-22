@@ -36,3 +36,8 @@ openapi-ts-error-*.log
 # Generated API client (rebuilt from apps/api/openapi.json on every build)
 packages/api-client/src/generated/
 apps/api/src/generated/
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/

@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
 import { configureHttpApp } from '../src/platform/http-app.js';
 import { createOpenApiDocument } from '../src/platform/openapi/openapi.js';
+import { TEST_ENV } from './support/test-app.js';
 
 function collectRefs(node: unknown, refs: string[] = []): string[] {
   if (Array.isArray(node)) node.forEach((item) => collectRefs(item, refs));
@@ -22,14 +23,10 @@ let document: OpenAPIObject;
 
 beforeAll(async () => {
   Object.assign(process.env, {
-    NODE_ENV: 'test',
-    LOG_LEVEL: 'silent',
-    OPENAPI_UI_ENABLED: 'false',
+    ...TEST_ENV,
     REDIS_URL: 'redis://127.0.0.1:9',
     DATABASE_URL: 'postgresql://app_user:unused@127.0.0.1:9/shorfa',
     S3_ENDPOINT: 'http://127.0.0.1:9',
-    S3_ACCESS_KEY_ID: 'test',
-    S3_SECRET_ACCESS_KEY: 'test-secret',
   });
   // Same path as the generator: no init, so no connection to Redis or S3 is attempted.
   app = configureHttpApp(

@@ -43,7 +43,9 @@ docker compose up -d          # PostgreSQL+PostGIS, Redis, S3 (SeaweedFS), Mailp
 pnpm db:bootstrap             # once: database roles, app database, extensions (as superuser)
 pnpm db:migrate               # apply migrations as app_migrator
 pnpm dev                      # web on http://localhost:3000, API on http://localhost:3001
+pnpm dev:worker               # (another terminal) email queue worker; mail lands in http://localhost:8025
 pnpm verify                   # lint, typecheck, test and build, the same checks CI runs
+pnpm build && pnpm e2e        # Playwright journeys (ar/en, desktop + 360 px) against the running services
 ```
 
 | Path              | What                                                      |

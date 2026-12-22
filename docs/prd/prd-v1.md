@@ -154,6 +154,7 @@ Terminal: CLOSED (until reopened), REJECTED, CANCELLED. Every transition records
 
 **M01-F01 Sign up.** Fields: full name, email, password, optional phone, preferred language, account intent (looking for property / owner / broker / company; drives onboarding only, never permissions, PRD-P09), acceptance of terms and privacy policy, separate optional marketing opt-in (D10.f). Password policy: minimum 10 characters, checked against a list of common passwords; no composition rules.
 - AC1 [I,E] Given a new email, when a visitor submits valid data, then an `UNVERIFIED` user is created, a verification email is sent in the chosen language, and the visitor is signed in with restricted access.
+  - *Amended 2026-12-22 (PRD-P26):* sign-up does **not** create a session, so AC2's identical response holds (a session cookie only for new emails would reveal which addresses exist). The visitor signs in with their password afterwards and has restricted access until the email is verified.
 - AC2 [I,S] Given an email already registered, when someone signs up with it, then the response is the same as AC1 ("check your email") and the existing owner receives a "someone tried to register" email; no account enumeration.
 - AC3 [I] Given terms are not accepted, then sign-up is rejected with a field error.
 - AC4 [S] Given 10 sign-ups from one IP within the configured window, then further attempts get `429` with a translated message.
@@ -621,6 +622,7 @@ These fill gaps the register does not cover. Each has a default; reply with over
 | PRD-P20 | Expense correction = void with reason + new expense. | M09-F05; no destructive edit. |
 | PRD-P21 | A manager reopens a RESOLVED or CLOSED ticket to ASSIGNED (if it still has an assignee) or TRIAGED. | D07.b allows reopening but sets no target state. |
 | PRD-P25 | A unit covered by an ACTIVE lease cannot be set to UNAVAILABLE or ARCHIVED. | Keeps occupancy and availability consistent (C06). |
+| PRD-P26 | Sign-up returns the same "check your email" response for new and existing emails and creates no session; the user then signs in (restricted until verified). Decided by the owner 2026-12-22. | Resolves the conflict between M01-F01 AC1 (sign in at sign-up) and AC2 (no enumeration). |
 
 (IDs P06, P10, P15, P18, P19, P22–P24 were absorbed into accepted decisions while drafting and are intentionally unused.)
 

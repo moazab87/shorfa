@@ -35,6 +35,22 @@ export const errorMessages: Record<ErrorCode, Record<ApiLocale, string>> = {
     ar: 'محاولات كثيرة. حاول مرة أخرى بعد قليل.',
     en: 'Too many attempts. Please try again shortly.',
   },
+  INVALID_CREDENTIALS: {
+    ar: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+    en: 'The email or password is incorrect.',
+  },
+  EMAIL_NOT_VERIFIED: {
+    ar: 'أكّد بريدك الإلكتروني أولاً لتنفيذ هذا الإجراء.',
+    en: 'Verify your email address first to do this.',
+  },
+  CSRF_FAILED: {
+    ar: 'انتهت صلاحية الصفحة. حدّث الصفحة وحاول مرة أخرى.',
+    en: 'This page has expired. Refresh it and try again.',
+  },
+  TOKEN_INVALID: {
+    ar: 'الرابط غير صالح أو انتهت صلاحيته.',
+    en: 'This link is invalid or has expired.',
+  },
   IDEMPOTENCY_KEY_REQUIRED: {
     ar: 'هذا الطلب يتطلب ترويسة Idempotency-Key.',
     en: 'This request requires an Idempotency-Key header.',

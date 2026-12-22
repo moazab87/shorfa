@@ -15,6 +15,15 @@ export class AppConfig {
     return this.get('NODE_ENV') === 'production';
   }
 
+  get sessionCookieSecure(): boolean {
+    return this.get('SESSION_COOKIE_SECURE') ?? this.isProduction;
+  }
+
+  /** Origins allowed to send state-changing requests with cookies (CSRF Origin check). */
+  get allowedOrigins(): string[] {
+    return [new URL(this.get('WEB_BASE_URL')).origin, ...this.get('CSRF_EXTRA_ORIGINS')];
+  }
+
   /** Swagger UI is off in production unless explicitly enabled (it is public to anyone who can reach the app). */
   get openApiUiEnabled(): boolean {
     return this.get('OPENAPI_UI_ENABLED') ?? !this.isProduction;

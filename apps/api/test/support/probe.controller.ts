@@ -6,6 +6,7 @@ import {
   type CursorPageQuery,
   cursorPageQuerySchema,
 } from '../../src/platform/pagination/cursor-pagination.js';
+import { VerifiedEmail } from '../../src/modules/identity/auth-context.js';
 import { Idempotent } from '../../src/platform/idempotency/idempotency.decorator.js';
 import { RateLimit } from '../../src/platform/rate-limit/rate-limit.guard.js';
 import { TestScopeGuard } from './scope.guard.js';
@@ -61,6 +62,14 @@ export class ProbeController {
   note() {
     probeCounters.pay += 1;
     return { n: probeCounters.pay };
+  }
+
+  /** A restricted operation (M01-F02.AC3): needs a verified email. */
+  @Post('restricted')
+  @HttpCode(200)
+  @VerifiedEmail()
+  restricted() {
+    return { ok: true };
   }
 
   @Get('limited')

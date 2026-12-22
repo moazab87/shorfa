@@ -1,0 +1,23 @@
+{
+  "name": "@shorfa/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "generate": "openapi-ts",
+    "build": "openapi-ts && tsc -p tsconfig.json",
+    "typecheck": "openapi-ts && tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@shorfa/api": "workspace:*",
+    "@shorfa/config": "workspace:*",
+    "typescript": "6.0.3"
+  }
+}

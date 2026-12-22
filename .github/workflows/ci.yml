@@ -31,7 +31,14 @@ jobs:
 
       - run: pnpm format:check
 
+      # The API build validates its environment (fail fast) and generates openapi.json from it.
+      - run: cp .env.example .env
+
+      # Integration tests start Redis through Testcontainers (Docker is available on the runner).
       - run: pnpm verify
 
+      - name: OpenAPI contract is committed and up to date
+        run: git diff --exit-code -- apps/api/openapi.json
+
       - name: Validate dev compose file
-        run: cp .env.example .env && docker compose config -q
+        run: docker compose config -q

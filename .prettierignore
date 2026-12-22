@@ -8,3 +8,7 @@ next-env.d.ts
 # Approved documents are kept verbatim
 docs
 CLAUDE.md
+
+# Generated files
+apps/api/openapi.json
+packages/api-client/src/generated

@@ -1,0 +1,38 @@
+// Prisma schema of the Shorfa API. Connection URLs live in prisma.config.ts (Prisma 7).
+// Constraints Prisma cannot express (RLS, exclusion constraints, partial indexes, functions)
+// are added by hand to the generated migration SQL: create with `pnpm db:migrate:new <name>`.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum IdempotencyStatus {
+  IN_PROGRESS
+  DONE
+}
+
+/// Stored responses for `Idempotency-Key` requests (architecture §6.2). Not workspace-owned:
+/// `scope_key` is the workspace or user the key belongs to. Expired rows are ignored and purged.
+model IdempotencyRecord {
+  scopeKey       String            @map("scope_key") @db.VarChar(100)
+  idempotencyKey String            @map("idempotency_key") @db.VarChar(255)
+  route          String            @db.VarChar(300)
+  requestHash    String            @map("request_hash") @db.Char(64)
+  status         IdempotencyStatus
+  responseStatus Int?              @map("response_status") @db.SmallInt
+  responseBody   Json?             @map("response_body")
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+  expiresAt      DateTime          @map("expires_at") @db.Timestamptz(3)
+
+  @@id([scopeKey, idempotencyKey])
+  @@index([expiresAt])
+  @@map("idempotency_records")
+}

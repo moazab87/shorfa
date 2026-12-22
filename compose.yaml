@@ -6,9 +6,10 @@ services:
   postgres:
     image: postgis/postgis:18-3.7
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:?set in .env}
-      POSTGRES_USER: ${POSTGRES_USER:?set in .env}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      # Only the superuser is created here; `pnpm db:bootstrap` creates the app roles and database.
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:?set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set in .env}
     ports:
       - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
     volumes:

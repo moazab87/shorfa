@@ -31,7 +31,10 @@ describe('health', () => {
 
   it('GET /health/ready is 503 and names the failing dependency', async () => {
     const res = await http().get('/health/ready').expect(503);
-    expect(res.body).toEqual({ status: 'unavailable', checks: { redis: 'up', storage: 'down' } });
+    expect(res.body).toEqual({
+      status: 'unavailable',
+      checks: { database: 'down', redis: 'up', storage: 'down' },
+    });
   });
 });
 

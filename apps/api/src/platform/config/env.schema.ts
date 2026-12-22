@@ -17,6 +17,11 @@ export const envSchema = z.object({
 
   REDIS_URL: z.url({ protocol: /^rediss?$/ }),
 
+  /** Runtime connection as app_user (RLS enforced). Migrations use MIGRATION_DATABASE_URL. */
+  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+  DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(100).default(10),
+  DATABASE_STATEMENT_TIMEOUT_MS: z.coerce.number().int().min(100).max(600_000).default(10_000),
+
   S3_ENDPOINT: z.url({ protocol: /^https?$/ }),
   S3_REGION: z.string().min(1).default('us-east-1'),
   S3_ACCESS_KEY_ID: z.string().min(1),

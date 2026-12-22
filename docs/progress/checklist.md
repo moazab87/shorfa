@@ -7,7 +7,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done (definition of done met,
 |---|---|---|
 | F1 Repo & toolchain | ✅ | [slice-F1.md](slice-F1.md) |
 | F2 API platform | ✅ | [slice-F2.md](slice-F2.md) |
-| F3 Database baseline & RLS spike | ⬜ | |
+| F3 Database baseline & RLS spike | ✅ | [slice-F3.md](slice-F3.md) |
 | F4 Identity | ⬜ | |
 | F5 Workspaces & IAM | ⬜ | |
 | F6 Platform admin base | ⬜ | |

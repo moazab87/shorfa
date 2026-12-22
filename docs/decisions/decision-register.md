@@ -25,6 +25,7 @@ Impact codes: **Data** · **API** · **UX** · **Sec** · **Sched**.
 | PRD-P01…P25 | R1 business-rule proposals | Accepted as written in `docs/prd/prd-v1.md` §9. | 2026-12-21 |
 | ARCH-P01…P07 | R1 architecture proposals | Accepted as written in `docs/architecture/architecture-v1.md` §15. | 2026-12-21 |
 | R1 design | PRD v1, architecture v1, implementation plan v1, ADR-0001…0012 | Approved; application code may start with Phase 1 slice F1. | 2026-12-21 |
+| K12 | RLS spike outcome (slice F3) | RLS stays on every workspace table, as approved in ADR-0004. Measured overhead is well inside NFR-09, so the fallback (RLS on finance and tenant tables only) is not needed. Numbers in ADR-0004. | 2026-12-22 |
 
 P5 items (D06, D08, D09, D11) stay open until their modules are scheduled.
 

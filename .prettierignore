@@ -12,3 +12,5 @@ CLAUDE.md
 # Generated files
 apps/api/openapi.json
 packages/api-client/src/generated
+apps/api/src/generated
+apps/api/prisma/migrations

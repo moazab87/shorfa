@@ -7,7 +7,7 @@ const checkState = z.enum(['up', 'down']);
 export const readinessSchema = z
   .object({
     status: z.enum(['ok', 'unavailable']),
-    checks: z.object({ redis: checkState, storage: checkState }),
+    checks: z.object({ database: checkState, redis: checkState, storage: checkState }),
   })
   .meta({ id: 'Readiness' });
 

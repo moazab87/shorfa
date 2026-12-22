@@ -8,7 +8,14 @@ import tseslint from 'typescript-eslint';
  */
 export function baseConfig({ tsconfigRootDir }) {
   return defineConfig([
-    globalIgnores(['dist/**', 'coverage/**', '.next/**', '.turbo/**', 'next-env.d.ts']),
+    globalIgnores([
+      'dist/**',
+      'coverage/**',
+      '.next/**',
+      '.turbo/**',
+      'next-env.d.ts',
+      '**/src/generated/**',
+    ]),
     js.configs.recommended,
     tseslint.configs.recommendedTypeChecked,
     {

@@ -26,6 +26,7 @@ beforeAll(async () => {
     LOG_LEVEL: 'silent',
     OPENAPI_UI_ENABLED: 'false',
     REDIS_URL: 'redis://127.0.0.1:9',
+    DATABASE_URL: 'postgresql://app_user:unused@127.0.0.1:9/shorfa',
     S3_ENDPOINT: 'http://127.0.0.1:9',
     S3_ACCESS_KEY_ID: 'test',
     S3_SECRET_ACCESS_KEY: 'test-secret',

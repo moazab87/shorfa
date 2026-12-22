@@ -114,6 +114,13 @@
           "checks": {
             "type": "object",
             "properties": {
+              "database": {
+                "type": "string",
+                "enum": [
+                  "up",
+                  "down"
+                ]
+              },
               "redis": {
                 "type": "string",
                 "enum": [
@@ -130,6 +137,7 @@
               }
             },
             "required": [
+              "database",
               "redis",
               "storage"
             ],

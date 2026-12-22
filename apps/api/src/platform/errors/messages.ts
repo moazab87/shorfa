@@ -35,6 +35,18 @@ export const errorMessages: Record<ErrorCode, Record<ApiLocale, string>> = {
     ar: 'محاولات كثيرة. حاول مرة أخرى بعد قليل.',
     en: 'Too many attempts. Please try again shortly.',
   },
+  IDEMPOTENCY_KEY_REQUIRED: {
+    ar: 'هذا الطلب يتطلب ترويسة Idempotency-Key.',
+    en: 'This request requires an Idempotency-Key header.',
+  },
+  IDEMPOTENCY_KEY_REUSED: {
+    ar: 'مفتاح Idempotency-Key مستخدم بالفعل لطلب مختلف.',
+    en: 'This Idempotency-Key was already used for a different request.',
+  },
+  IDEMPOTENCY_REQUEST_IN_PROGRESS: {
+    ar: 'طلب بنفس المفتاح قيد التنفيذ. حاول مرة أخرى بعد قليل.',
+    en: 'A request with this key is still being processed. Try again shortly.',
+  },
   INTERNAL_ERROR: {
     ar: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
     en: 'Something went wrong. Please try again.',

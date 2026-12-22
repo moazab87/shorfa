@@ -40,6 +40,8 @@ pnpm install
 cp .env.example .env          # then change the passwords; .env is never committed
 docker compose up -d          # PostgreSQL+PostGIS, Redis, S3 (SeaweedFS), Mailpit
                               # add --profile scan to also start ClamAV
+pnpm db:bootstrap             # once: database roles, app database, extensions (as superuser)
+pnpm db:migrate               # apply migrations as app_migrator
 pnpm dev                      # web on http://localhost:3000, API on http://localhost:3001
 pnpm verify                   # lint, typecheck, test and build, the same checks CI runs
 ```

@@ -6,7 +6,8 @@ Original real estate marketplace + property management SaaS, built as a producti
 
 - Phase 0 (business analysis) is done. The owner accepted all recommended decisions on 2026-12-21.
 - 2026-12-21: the owner approved PRD v1 (`docs/prd/prd-v1.md`), the architecture (`docs/architecture/architecture-v1.md`), the implementation plan (`docs/plan/implementation-plan-v1.md`), ADR-0001…0012 (`docs/adr/`) and all PRD-Pxx / ARCH-Pxx proposals. Product name: **Shorfa** (D15).
-- **Next:** Phase 1, slice F1 (repo and toolchain): check official docs, pin exact versions, then build slices in plan order. Each slice follows the definition of done in the plan §1.1 and ends with a report in `docs/progress/`.
+- Done: F1 (repo and toolchain), F2 (API platform), F3 (database baseline and RLS spike). Progress is tracked in `docs/progress/checklist.md`.
+- **Next:** Phase 1, slice F4 (identity). Build slices in plan order. Each slice follows the definition of done in the plan §1.1 and ends with a report in `docs/progress/`.
 - Owner inputs needed only before slice F8: VPS with SSH, domain, object storage credentials, GitHub repository.
 
 ## Sources of truth

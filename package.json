@@ -14,7 +14,9 @@
     "verify": "turbo run lint typecheck test build",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "db:bootstrap": "pnpm --filter @shorfa/api db:bootstrap",
+    "db:migrate": "pnpm --filter @shorfa/api db:migrate"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml,css}": "prettier --write"

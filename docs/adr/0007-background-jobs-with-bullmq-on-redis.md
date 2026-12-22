@@ -12,3 +12,6 @@ BullMQ queues processed by the worker entrypoint. Deterministic job IDs and DB d
 ## Consequences
 - **Positive:** Uses Redis already needed for sessions; mature Node library.
 - **Negative / follow-up:** Exact library version and scheduler API confirmed against docs in F1.
+
+## Addendum — first queue in slice F4 (2026-12-22)
+BullMQ 6.9.0 (ioredis is an optional peer in v6 and is installed explicitly). The first queue, `email`, carries transactional email from the API to the worker, which renders the template and sends it with Nodemailer 10.6.10 over SMTP (Mailpit locally). Five attempts with exponential backoff from 10 s; completed jobs are removed at once because their payload can hold a single-use link; failed jobs are kept 7 days. Logs name the template, never the recipient or the link. Delivery rows (`notification_deliveries`) and admin-editable templates come with the notifications slice; F4 templates are code-defined in Arabic and English.

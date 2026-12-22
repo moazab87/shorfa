@@ -16,7 +16,9 @@
     "format:check": "prettier --check .",
     "prepare": "husky",
     "db:bootstrap": "pnpm --filter @shorfa/api db:bootstrap",
-    "db:migrate": "pnpm --filter @shorfa/api db:migrate"
+    "db:migrate": "pnpm --filter @shorfa/api db:migrate",
+    "dev:worker": "pnpm --filter @shorfa/api dev:worker",
+    "e2e": "pnpm --filter @shorfa/web e2e"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml,css}": "prettier --write"

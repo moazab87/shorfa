@@ -47,6 +47,7 @@ export class HttpErrorFilter implements ExceptionFilter {
       status = exception.getStatus();
       code = exception.code;
       details = exception.details;
+      for (const [name, value] of Object.entries(exception.headers)) res.setHeader(name, value);
     } else if (exception instanceof HttpException) {
       status = exception.getStatus();
       code = codeForStatus(status);
